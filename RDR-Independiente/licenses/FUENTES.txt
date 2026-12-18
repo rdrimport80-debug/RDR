@@ -1,0 +1,6 @@
+web-push 3.6.7 (MPL 2.0) se distribuye incluido en el paquete del servidor.
+Código fuente original en https://registry.npmjs.org/web-push/-/web-push-3.6.7.tgz
+El comando npm ci obtiene las fuentes indicadas en package-lock.json.
+http_ece 1.2.0 (MIT), Martin Thomson y colaboradores.
+La adaptación de web-push-lib.js a la API URL está en build.mjs. El paso
+pushURL aplica esos cambios a la copia empaquetada bajo MPL 2.0.

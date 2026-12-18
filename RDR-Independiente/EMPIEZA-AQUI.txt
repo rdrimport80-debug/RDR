@@ -1,0 +1,239 @@
+RDR BOLIVIA    /    TIENDA INDEPENDIENTE
+Guía de instalación, ventas y recuperación   ·   Diciembre de 2026
+
+Los clientes entran al enlace principal y compran sin cuenta.
+El personal entra a la misma dirección con /admin al final. Cada persona
+usa su propio correo y contraseña de RDR. Solo quien gestiona el servidor
+necesita entrar a Railway. La tienda funciona sin ChatGPT.
+
+El paquete incluye el programa, su código fuente y las pruebas. Empieza en
+borrador sin cuentas, productos reales, claves bancarias ni datos de clientes.
+Extrae el ZIP completo. Mantén juntos los archivos de la carpeta.
+
+
+01    PROBAR EN WINDOWS SIN PAGAR
+
+1. Instala Node.js 24 LTS, versión 24.13 o superior, para Windows desde
+   https://nodejs.org/es/download
+2. Haz doble clic en INICIAR.cmd y deja abierta la ventana negra.
+   El panel se abre en http://127.0.0.1:3100/admin
+   Si no se abre automáticamente, pega la dirección en Chrome o Edge.
+3. Elige el correo y una contraseña de al menos 12 caracteres. Es la cuenta
+   propietaria de esta prueba. Pulsa Ver tienda para ver el diseño de muestra.
+4. Para probar el catálogo como invitado, activa la tienda con datos de prueba
+   y abre http://127.0.0.1:3100/ en una ventana de incógnito.
+5. Para detener la prueba pulsa Ctrl+C en la ventana negra. Vuelve a usar
+   INICIAR.cmd para abrirla otra vez. Tus datos locales quedan en datos/.
+
+Esta prueba solo funciona en esa computadora. El instalador de Railway
+excluye datos/ para que las cuentas y los pedidos de prueba se queden allí.
+Carga el catálogo definitivo en el servidor, después de la instalación.
+
+
+02    ELEGIR Y CONTRATAR EL ALOJAMIENTO
+
+Railway ejecuta el programa cuando tu computadora está apagada. El disco
+persistente guarda la tienda. La conexión HTTPS permite abrirla desde un
+celular y activar los avisos en dispositivos compatibles.
+
+• Abre https://railway.com/pricing y crea una cuenta controlada por RDR.
+  Para revisar la instalación puedes usar la prueba disponible para cuentas
+  nuevas. El plan gratuito puede entrar en reposo o agotar los créditos.
+• Para abrir ventas diarias elegiría Pro por el soporte y su objetivo de
+  disponibilidad. Hobby es una opción económica para probar. Los 30 pedidos
+  por hora por sí solos no determinan el gasto. También cuentan las visitas,
+  fotos, memoria, espacio guardado y transferencia.
+• En el espacio de trabajo de RDR entra en Plans o Upgrade, elige Pro,
+  revisa el importe y el método de pago. Completa el pago directamente en
+  Railway solo si estás de acuerdo con la suscripción. Comprueba el plan
+  activo en Billing. No compartas contraseñas, códigos de tarjeta ni tokens.
+• En la fecha de la guía, Hobby parte de USD 5 por mes y Pro de USD 20.
+  El mínimo se aplica al consumo. Si en Pro usas USD 12 en recursos del
+  plan, el mínimo es USD 20. Si usas USD 26, el importe base es USD 26.
+  Revisa aparte impuestos, conversión de moneda y servicios externos.
+• En Usage configura alertas por correo antes de llegar a tu presupuesto.
+  Un límite estricto detiene el servicio cuando se alcanza. Revisa el
+  consumo a diario la primera semana, especialmente después de promociones.
+
+No hace falta comprar un dominio para empezar. Railway puede darte uno
+con HTTPS. Puedes conectar un dominio propio después.
+
+
+03    INSTALAR LA TIENDA EN RAILWAY
+
+1. En el panel de Railway crea un proyecto vacío (New Project → Empty
+   Project). Llámalo RDR Bolivia. Dentro del proyecto agrega un servicio
+   vacío (Empty Service) y ponle exactamente el nombre rdr, en minúsculas.
+2. Haz clic derecho en el fondo del proyecto, elige Volume y conéctalo
+   al servicio rdr. Escribe /data como ruta de montaje. Aplica los cambios.
+   Es indispensable para conservar pedidos, imágenes, QR y cuentas.
+3. En tu PC, abre CLAVE-INICIAL.cmd una vez. Copia el valor aleatorio en
+   un lugar privado. En el servicio rdr entra en Variables → New Variable.
+   Escribe RDR_SETUP_KEY como nombre y pega el valor generado. Esta clave
+   protege el primer registro. Aplica los cambios.
+4. Abre PUBLICAR-RAILWAY.cmd desde la carpeta extraída. Revisa el aviso.
+   Si aceptas, se instala la herramienta oficial de Railway mediante npm
+   cuando haga falta. Autoriza el inicio de sesión en el navegador.
+   Elige el espacio de RDR, el proyecto, el entorno production y el servicio
+   rdr. Verifica los nombres antes de confirmar la subida del programa.
+   Si ves un proyecto distinto cancela con N. No es necesario usar GitHub.
+5. Abre el servicio rdr → Settings → Networking → Public Networking.
+   Pulsa Generate Domain. Si solicita un puerto, usa el indicado por PORT
+   o 8080 para esta imagen sin un puerto personalizado. Copia la URL HTTPS.
+   Si la creaste después de subir el programa, vuelve a desplegar el servicio
+   para que reciba el dominio actualizado. Puedes fijar RDR_ORIGIN en
+   Variables con la dirección HTTPS exacta, sin rutas ni barra final.
+   Comprueba que la dirección principal muestra la tienda en preparación.
+6. Añade /admin al final de esa dirección y registra al propietario con
+   la clave inicial, su correo y una contraseña privada de al menos
+   12 caracteres. Guarda las credenciales de forma segura. Prueba cerrar
+   sesión y volver a entrar. Después elimina RDR_SETUP_KEY de las variables
+   del servidor y aplica el cambio. No se necesita para volver a entrar.
+7. En el servicio abre Backups y activa copias diarias y semanales del
+   volumen. Revisa su costo y comprueba que se complete la primera copia.
+   Haz una copia manual antes de actualizar o restaurar el sistema.
+
+Si prefieres la terminal, abre Símbolo del sistema dentro de la carpeta
+extraída y ejecuta, en este orden, tras preparar los pasos 1 a 3:
+
+    npm install -g @railway/cli
+    railway login
+    railway link
+    railway status
+    railway up --service rdr
+
+Si se detiene al arrancar, mira los registros de despliegue. Verifica que
+rdr tenga un volumen montado en /data, que el dominio corresponda al servicio
+y que las variables estén aplicadas. Usa solo la dirección principal elegida.
+Si instalas en otro servidor, conserva /data en un disco persistente, usa un
+proxy HTTPS que preserve el encabezado Host y establece RDR_ORIGIN.
+
+
+04    CONFIGURAR EL NEGOCIO
+
+• Equipo. El propietario escribe el correo de cada responsable y genera un
+  enlace de uso único, válido 24 horas. Envía el enlace en privado a esa
+  persona. Cada administrador elige su contraseña. La tienda no envía
+  correos automáticos. Nuevo enlace invalida la contraseña anterior.
+  Retirar acceso anula sesiones y avisos de esa cuenta.
+• Los administradores pueden modificar precios y QR, ver datos de clientes,
+  confirmar pagos y publicar. Da este permiso solo al personal de confianza.
+• Productos. Sube hasta seis fotos por producto. Escribe el nombre, código,
+  precio unitario en bolivianos, stock y categoría. Revisa la visibilidad.
+• Portada. Edita el título, el mensaje y la imagen del catálogo.
+• Pago con QR. Usa un QR bancario vigente, reutilizable y sin monto fijo.
+  Comprueba el banco y titular en otra aplicación bancaria antes de publicar.
+  El comprador introduce el monto. La referencia no confirma el depósito.
+  Verifica el abono en tu banco antes de marcar Pagado y despachar.
+• Contacto y redes. Registra el WhatsApp de ventas con ocho dígitos, otros
+  números y enlaces HTTPS. Los teléfonos de avisos privados son opcionales.
+• Entregas y recojo. Añade los puntos de recojo, horarios y mapas. El recojo
+  y el envío a los ocho departamentos distintos de La Paz se admiten por
+  cualquier importe. La entrega a tienda o depósito en la ciudad de La Paz
+  exige mercadería por más de Bs 5.500. A Bs 5.500 exactos no se habilita.
+  El flete no cuenta para el mínimo. Una tarifa vacía deja el flete por
+  coordinar, un cero lo indica como gratuito.
+• Publicación. Completa la lista y confirma Activar tienda. Antes de difundir
+  el enlace, usa otro teléfono para hacer una compra controlada sin registro.
+  Comprueba stock, QR, aviso, datos de entrega y total. Cancela el pedido si
+  era una prueba sin pago para reponer el inventario. Comparte la dirección
+  principal, sin /admin. Pausar tienda conserva los pedidos recibidos.
+• Pedidos. Las unidades quedan reservadas al registrar el pedido, incluso
+  antes de pagar. Revisa los pendientes sin pago y cancela los que no
+  correspondan. El listado se actualiza cada 30 segundos en primer plano.
+  Cuentas muestra unidades, cobros y saldos. Exporta el CSV periódicamente
+  y guárdalo en un lugar privado. El CSV contiene datos de clientes.
+• Mis pedidos usa claves privadas en el navegador del comprador para volver
+  a consultar las últimas compras. Al cambiar de equipo o borrar datos del
+  navegador puede perder ese acceso. Pide que guarden el número de pedido.
+
+
+05    ACTIVAR LAS NOTIFICACIONES DE LOS TELÉFONOS
+
+Haz estos pasos en cada celular personal, con la tienda alojada por HTTPS.
+
+iPhone con iOS 16.4 o posterior
+Abre /admin en Safari → Compartir → Agregar a pantalla de inicio.
+Abre el nuevo icono RDR, inicia sesión, entra en Avisos y cuenta, pulsa
+Activar en este dispositivo y concede el permiso. Pulsa Enviar prueba.
+
+Android
+Abre /admin en Chrome. Inicia sesión, entra en Avisos y cuenta, pulsa
+Activar en este dispositivo y permite las notificaciones. Pulsa Enviar prueba.
+
+Confirma que el teléfono recibe la alerta con el panel cerrado y que al
+tocarla puedes abrir Pedidos. El aviso oculta el nombre y datos del cliente.
+Una sesión vence a las 12 horas. Vuelve a entrar para ver los detalles.
+Cerrar sesión manualmente desactiva los avisos de ese dispositivo.
+Al cambiar la contraseña, activa los avisos otra vez en tus dispositivos.
+Si pierdes un teléfono, desactiva todos tus avisos y cambia la contraseña.
+
+La página guarda el pedido y la solicitud de aviso en una sola operación.
+Si un servicio de notificaciones falla, se reintentan los envíos pendientes
+durante un periodo limitado. La conexión, los permisos y los ajustes del
+teléfono afectan la recepción. Revisa Pedidos aunque falte una alerta.
+
+WhatsApp es un canal adicional. Sin credenciales, el botón abre el mensaje
+para que el comprador decida enviarlo. Para automatizarlo, RDR necesita
+WhatsApp Business Platform, un número emisor, credenciales, una plantilla
+aprobada y el consentimiento de los destinatarios. Pueden existir cargos.
+Configura WA_TOKEN, WA_PHONE_ID, WA_TEMPLATE, WA_LANGUAGE, WA_VERSION y
+WA_RECIPIENTS en las variables privadas de Railway. Consulta .env.example.
+Declara solo los destinos autorizados con el formato rdr=XXXXXXXX separado
+por comas. Deben coincidir con los números configurados en Contacto y redes.
+Prueba cada destino y revisa el estado del envío. La aceptación del mensaje
+por el servicio no garantiza su entrega al teléfono.
+
+
+06    CONTINUIDAD Y RECUPERACIÓN
+
+Esta versión usa un servidor Node.js y una base SQLite con disco persistente.
+Mantén una sola instancia. En un plan de pago comprueba que Serverless esté
+desactivado para que el servicio siga activo. El programa incluye una ruta
+/salud para comprobar el arranque y una política de reinicio ante fallos.
+Para enterarte de una interrupción en cualquier momento, configura un
+monitor externo que revise el enlace del catálogo y /salud con avisos a RDR.
+
+Un servicio de Railway con volumen tiene una pausa breve al desplegar una
+versión del programa. Programa esas actualizaciones fuera del horario de
+venta. Editar productos, precios y pedidos desde el panel no exige desplegar.
+Si necesitas que otro servidor tome el control ante una falla, planifica una
+base de datos externa redundante, imágenes en almacenamiento compartido y
+varias instancias con una cola coordinada. Subir de plan no crea ese diseño.
+
+Verifica el espacio del disco, la facturación y las copias programadas.
+Ensaya la recuperación en un entorno aislado antes de depender de ella.
+Una restauración puede dejar fuera los pedidos posteriores a la copia.
+Conserva los registros recientes y reconcilia las ventas con el banco.
+Si la página se interrumpe, recibe pedidos por el WhatsApp de ventas y revisa
+los números de pedido existentes antes de registrarlos de nuevo.
+
+Para recuperar el acceso de un administrador usa Equipo → Nuevo enlace.
+Si el propietario pierde la contraseña, quien controla el servidor puede
+abrir una terminal privada del servicio, por ejemplo con railway ssh en el
+proyecto y servicio correctos. Desde /app ejecuta este comando.
+
+    node server.mjs --recuperar
+
+Para la prueba local ejecútalo desde la carpeta de RDR con el servidor activo.
+Abre en privado el enlace generado y usa el correo del propietario. El enlace
+vence en 15 minutos. No lo pegues en un chat ni compartas la terminal.
+
+La aplicación viene compilada y puede iniciarse con node server.mjs.
+Para volver a compilar tras cambios de código usa npm ci y npm run build.
+Ejecuta node tests/prueba.mjs para validar una base temporal con pedidos
+ficticios y transporte de notificaciones simulado. La prueba no envía
+mensajes reales. Comprueba en el alojamiento final los tiempos de respuesta
+desde Bolivia, los avisos reales, los respaldos y el QR antes del lanzamiento.
+
+Documentación oficial
+https://railway.com/pricing
+https://docs.railway.com/pricing/cost-control
+https://docs.railway.com/cli
+https://docs.railway.com/cli/up
+https://docs.railway.com/networking/public-networking
+https://docs.railway.com/volumes/reference
+https://docs.railway.com/volumes/backups
+https://docs.railway.com/deployments/healthchecks
+https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/
+https://developers.facebook.com/docs/whatsapp/

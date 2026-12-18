@@ -1,0 +1,13 @@
+.loginPage{min-height:100dvh;display:grid;place-items:center;background:#f0f4fb;padding:32px}
+.loginShell{display:grid;grid-template-columns:1fr 1.05fr;width:min(100%,960px);border-radius:24px;overflow:hidden;box-shadow:0 25px 66px #10295b14;background:white}
+.loginForm{padding:42px 13%;min-width:0}
+.loginForm .logoCrop{width:108px}
+.loginForm h1{font-size:clamp(26px,3vw,33px);letter-spacing:-.045em}
+.loginForm details p{padding-top:9px}
+.loginPhoto{position:relative;display:flex;background:linear-gradient(to bottom,#06164200 39%,#031d5c 97%),url('/rdr-cover.webp') 84% 50% /auto 100% no-repeat;align-items:flex-end;color:white;padding:12%}
+.loginPhoto h2{font-size:clamp(29px,3.3vw,43px)}
+.loginPhoto p{font-size:.77rem;font-weight:750;letter-spacing:.16em;margin-bottom:14px}
+.loginPhoto p:before{content:'';display:block;width:48px;height:4px;background:#ff3548;margin-bottom:15px}
+.passwordField{position:relative}.passwordField button{position:absolute;top:0;right:0;bottom:0;padding:0 14px;color:var(--gray)}.passwordField input{width:100%;padding-right:48px}
+.member{overflow-wrap:anywhere}.member>div{min-width:0}.member+.member{border-top:1px solid var(--border);padding-top:15px}
+@media(max-width:760px){.loginPage{padding:0 7%;background:white}.loginShell{display:block;box-shadow:none;max-width:420px;border-radius:0}.loginPhoto{display:none}.loginForm{padding:24px 4px}.loginForm input{font-size:16px}}
